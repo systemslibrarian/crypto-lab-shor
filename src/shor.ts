@@ -283,9 +283,8 @@ export async function runShor(
     const p = gcd(half - 1n, N);
     const q = gcd(half + 1n, N);
 
-    // A non-trivial gcd is the win condition. p·q = N only when N is a product
-    // of exactly two primes; for N with more factors (e.g. 105) Shor still
-    // returns a genuine non-trivial divisor, so report the split it found.
+    // For odd N, each prime power dividing N divides exactly one of half ± 1.
+    // The two gcds therefore multiply to N, but either one can be composite.
     const divisor = p > 1n && p < N ? p : (q > 1n && q < N ? q : null);
     const success = divisor !== null;
     const cofactor = divisor !== null ? N / divisor : null;

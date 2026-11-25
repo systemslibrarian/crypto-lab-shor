@@ -35,6 +35,7 @@ const ahaPeriodLive = document.getElementById('aha-period-live') as HTMLDivEleme
 // in-flight run (e.g. on Reset) so its async replay loop bails out cleanly.
 let isRunning = false;
 let runToken = 0;
+let displayedN: bigint | null = null;
 
 // ── Preset buttons ───────────────────────────────────────────────────────
 document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach(btn => {
@@ -456,20 +457,28 @@ function setError(msg: string): void {
   nInput.setAttribute('aria-invalid', msg ? 'true' : 'false');
 }
 
+function inputInteger(): bigint | null {
+  const value = nInput.valueAsNumber;
+  if (!Number.isInteger(value) || value < 4 || value > 9999) return null;
+  // A long fraction can round to an integer in valueAsNumber. Check the
+  // typed digits after shifting the decimal point by the written exponent.
+  const [mantissa, exponent = '0'] = nInput.value.toLowerCase().split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  const significantLength = (whole + fraction).replace(/0+$/, '').length;
+  if (significantLength > whole.length + Number(exponent)) return null;
+  return BigInt(value);
+}
+
 async function handleRun(): Promise<void> {
-  if (isRunning) return; // ignore re-entrant triggers (Run, Enter, presets)
-  // `Number`, not `parseInt`. `parseInt('15.5')` is 15, so the lab silently
-  // factored a different integer from the one the field was showing while its
-  // own error copy promised "a whole number". A number input keeps '15.5' in
-  // `.value`, so this is reachable by typing.
-  const raw = Number(nInput.value.trim());
-  if (nInput.value.trim() === '' || !Number.isInteger(raw) || raw < 4 || raw > 9999) {
+  if (isRunning) return;
+  const N = inputInteger();
+  if (N === null) {
     setError('Please enter a whole number N between 4 and 9999.');
     nInput.focus();
     return;
   }
   setError('');
-  const N = BigInt(raw);
+  displayedN = N;
   const myToken = ++runToken;
   isRunning = true;
   lastA = null;
@@ -538,7 +547,8 @@ async function handleRun(): Promise<void> {
     if (result.factors) {
       banner.className = 'result-banner';
       banner.textContent = `━━━ RESULT: ${N} = ${result.factors[0]} × ${result.factors[1]}  |  Attempts: ${result.attempts}  |  Time: ${Math.round(result.totalTime)}ms ━━━`;
-      updateCallout(N, result.factors);
+      const usedPeriod = result.steps.at(-1)?.label === 'Factors found';
+      updateCallout(N, result.factors, usedPeriod);
     } else if (result.note) {
       banner.className = 'result-banner result-banner--info';
       banner.textContent = `━━━ ${result.note} ━━━`;
@@ -594,14 +604,16 @@ function resetCallout(): void {
     <p>Run the algorithm above to see a live demo.</p>${CALLOUT_LINKS}`;
 }
 
-function updateCallout(N: bigint, factors: [bigint, bigint]): void {
+function updateCallout(N: bigint, factors: [bigint, bigint], usedPeriod: boolean): void {
+  const method = usedPeriod ? 'using the simulated period and a gcd' : 'using a classical factor check';
   liveCallout.innerHTML = `
-    <p>This demo factored <strong>N = ${N}</strong> → <strong>${factors[0]} × ${factors[1]}</strong> using Shor's algorithm.</p>
+    <p>This demo factored <strong>N = ${N}</strong> → <strong>${factors[0]} × ${factors[1]}</strong> ${method}.</p>
     <p>Real RSA-2048: N has <strong>617 decimal digits</strong>. This browser simulation does not execute a quantum attack. Published resource estimates depend strongly on the proposed hardware: Gidney’s 2025 surface-code estimate is approximately one million physical qubits in less than a week, while a 2026 cat-qubit preprint estimates about 23,000 cat qubits in 3.14 days under different assumptions, including no bit flips in that configuration. See the dated resource table; neither estimate is a hardware demonstration or a calendar forecast.</p>${CALLOUT_LINKS}`;
 }
 
 // ── Reset ────────────────────────────────────────────────────────────────
-resetBtn.addEventListener('click', () => {
+function resetRun(): void {
+  displayedN = null;
   runToken++;          // cancel any in-flight run's replay loop
   isRunning = false;
   stepLog.innerHTML = '<p class="step-log__placeholder">Enter N and press ▶ Run Shor\'s Algorithm to begin.</p>';
@@ -614,9 +626,13 @@ resetBtn.addEventListener('click', () => {
   runBtn.disabled = false;
   setError('');
   document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-});
+}
 
-nInput.addEventListener('input', () => setError(''));
+resetBtn.addEventListener('click', resetRun);
+nInput.addEventListener('input', () => {
+  if (displayedN !== null && inputInteger() !== displayedN) resetRun();
+  else setError('');
+});
 nInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleRun(); });
 runBtn.addEventListener('click', handleRun);
 

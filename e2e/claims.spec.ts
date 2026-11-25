@@ -829,6 +829,22 @@ test('first paint ships the documented defaults, and every panel says nothing ha
   expect(Math.round((9 / 34) * 1000) / 10).toBe(26.5);
 });
 
+test('changing N retires the previous factorisation and rejects a fraction that rounds to an integer', async ({ page }) => {
+  await page.goto('.');
+  await runAndWait(page, '14');
+  const field = page.locator('#n-input');
+  await expect(page.locator('#live-callout')).toContainText('using a classical factor check');
+  await field.fill('1.4e1');
+  await expect(page.locator('.result-banner')).toContainText('14 = 2 × 7');
+  await field.fill('14.0000000000000001');
+  await expect(page.locator('.result-banner')).toHaveCount(0);
+  await expect(page.locator('#live-callout')).not.toContainText('factored N');
+  await page.locator('#run-btn').click();
+  await expect(page.locator('#n-error')).toBeVisible();
+  await runAndWait(page, '17');
+  await expect(page.locator('.result-banner')).toContainText('is prime');
+});
+
 test('a non-integer N is refused, not silently truncated to a different number', async ({ page }) => {
   // Regression: `parseInt('15.5')` is 15, so the lab factored 15 while the
   // field read 15.5 and the error copy promised "a whole number".
