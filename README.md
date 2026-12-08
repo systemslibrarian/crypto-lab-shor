@@ -92,3 +92,16 @@ reason. Uncaught page exceptions fail the run.
 [Pappalardo et al., *Shor's algorithm compiled on cat qubits*, ePrint 2026/2665](https://eprint.iacr.org/2026/2665), published 28 October 2026, is a preprint with a different physical architecture. It estimates RSA-2048 factoring in 3.14 days using about 23,000 superconducting cat qubits, assuming 1 μs error-correction cycles, 10 μs reaction time, phase-flip probability 5 × 10⁻⁴ and no bit flips in that configuration. The authors estimate about 45,000 cat qubits if they add a layer that tolerates a one-hour bit-flip time. This is a modeled resource budget, not an executed attack. Cat-qubit and surface-code estimates do not describe interchangeable hardware.
 
 The [neutral-atom experiment](https://www.nature.com/articles/s41586-025-09848-5), online 10 November 2025, January 2026 issue, reports an up-to-96-logical-qubit postselected distance-4 cluster experiment; its non-postselected surface-code QEC is a distinct experiment. That count is not a cryptanalytic machine or directly comparable to a factoring resource budget.
+
+### Elliptic-curve (ECDLP) estimates — P-224
+
+**Research update — 8 December 2026** (*preprint · modeled fault-tolerant resource estimate*): [Kim, Jang, Wang, Srivastava, Baksi, Song, Seo and Chattopadhyay, ePrint 2026/106](https://eprint.iacr.org/2026/106) (revision of 6 December 2026) design low-Toffoli-depth point-addition circuits for Shor's algorithm on the NIST P-curves and Ed25519 and model their fault-tolerant cost. The table gives the paper's Table 5 figures for P-224 under its stated assumptions, including a 10⁻³ physical error rate and 10 μs reaction time. These are modeled estimates for hypothetical hardware, not an executed attack, and they are kept separate from the RSA-2048 figures above; none of them is derived from an RSA estimate. This lab runs Shor's algorithm only on a toy RSA modulus (N up to 9999) and runs no elliptic-curve attack. For secp256k1 resource estimates, see [Point Ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/).
+
+| P-224 point addition | Fault-tolerant scheme | Physical qubits | Runtime, 1 μs code cycle | Runtime, 1 ms code cycle |
+|---|---|---|---|---|
+| In-place (affine) | Surface code, 15-to-1 distillation | 8,298,265 | 5.2 minutes | 3.6 days |
+| In-place (affine) | Surface code, cultivation + 8T-to-CCZ | 5,581,250 | 1.5 hours | 2.0 months |
+| In-place (affine) | QLDPC code | 452,550 | 8.3 hours | 11.6 months |
+| Out-of-place (projective) | Surface code, 15-to-1 distillation | 23,712,137 | 3.0 minutes | 2.1 days |
+| Out-of-place (projective) | Surface code, cultivation + 8T-to-CCZ | 27,656,512 | 1.1 hours | 1.5 months |
+| Out-of-place (projective) | QLDPC code | 2,070,930 | 5.8 hours | 8.0 months |

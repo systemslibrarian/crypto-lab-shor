@@ -743,9 +743,9 @@ a:focus-visible {
 .complexity-note { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.4rem; line-height: 1.5; }
 
 .resource-table-wrapper { overflow-x: auto; }
-.resource-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-.resource-table th { background: var(--bg-panel-2); border: 1px solid var(--border); padding: 0.3rem 0.5rem; color: var(--text-dim); text-align: left; white-space: nowrap; }
-.resource-table td { border: 1px solid var(--border); padding: 0.3rem 0.5rem; white-space: nowrap; }
+.resource-table, .ecdlp-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.resource-table th, .ecdlp-table th { background: var(--bg-panel-2); border: 1px solid var(--border); padding: 0.3rem 0.5rem; color: var(--text-dim); text-align: left; white-space: nowrap; }
+.resource-table td, .ecdlp-table td { border: 1px solid var(--border); padding: 0.3rem 0.5rem; white-space: nowrap; }
 .resource-table .row--broken td { color: var(--text-dim); }
 .resource-table .row--threat td:first-child { color: var(--failure); }
 .resource-note { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem; line-height: 1.5; }

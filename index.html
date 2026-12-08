@@ -370,6 +370,22 @@
               <p class="resource-note"><a href="https://www.nature.com/articles/s41586-025-09848-5">Neutral-atom architecture experiment (online 10 November 2025; January 2026 issue)</a>: the up-to-96-logical-qubit result is a postselected distance-4 cluster-state experiment (Fig. 6), distinct from the paper’s non-postselected surface-code QEC experiments. It is not a 96-qubit cryptanalytic computer, and its task, code distance and postselection prevent a simple qubit-count comparison with the factoring estimates.</p>
             </div>
 
+            <h4 class="rsa-impact__section-title" id="ecdlp-estimates-h">Elliptic-curve (ECDLP) estimates — P-224, kept separate from the RSA rows</h4>
+            <div class="resource-table-wrapper" id="ecdlp-estimates" tabindex="0" role="region" aria-labelledby="ecdlp-estimates-h">
+              <table class="ecdlp-table">
+                <thead><tr><th>P-224 point addition</th><th>Fault-tolerant scheme</th><th>Physical qubits</th><th>Runtime, 1 μs code cycle</th><th>Runtime, 1 ms code cycle</th></tr></thead>
+                <tbody>
+                  <tr><td>In-place (affine)</td><td>Surface code, 15-to-1 distillation</td><td>8,298,265</td><td>5.2 minutes</td><td>3.6 days</td></tr>
+                  <tr><td>In-place (affine)</td><td>Surface code, cultivation + 8T-to-CCZ</td><td>5,581,250</td><td>1.5 hours</td><td>2.0 months</td></tr>
+                  <tr><td>In-place (affine)</td><td>QLDPC code</td><td>452,550</td><td>8.3 hours</td><td>11.6 months</td></tr>
+                  <tr><td>Out-of-place (projective)</td><td>Surface code, 15-to-1 distillation</td><td>23,712,137</td><td>3.0 minutes</td><td>2.1 days</td></tr>
+                  <tr><td>Out-of-place (projective)</td><td>Surface code, cultivation + 8T-to-CCZ</td><td>27,656,512</td><td>1.1 hours</td><td>1.5 months</td></tr>
+                  <tr><td>Out-of-place (projective)</td><td>QLDPC code</td><td>2,070,930</td><td>5.8 hours</td><td>8.0 months</td></tr>
+                </tbody>
+              </table>
+              <p class="resource-note" id="ecdlp-note"><strong>Research update — 8 December 2026</strong> <em>(preprint · modeled fault-tolerant resource estimate)</em>: Kim, Jang, Wang, Srivastava, Baksi, Song, Seo and Chattopadhyay, <a href="https://eprint.iacr.org/2026/106">ePrint 2026/106</a> (revision of 6 December 2026), design low-Toffoli-depth point-addition circuits for Shor’s algorithm on the NIST P-curves and Ed25519 and model their fault-tolerant cost. The rows above are the paper’s Table 5 figures for P-224 under its stated assumptions, including a 10<sup>−3</sup> physical error rate and 10 μs reaction time. They are modeled estimates for hypothetical hardware, not an executed attack, and they are not comparable with the RSA-2048 rows: no figure here is taken from an RSA estimate. This lab runs Shor’s algorithm only on a toy RSA modulus (N up to 9999) and runs no elliptic-curve attack. For secp256k1 resource estimates, see <a href="https://systemslibrarian.github.io/crypto-lab-point-ledger/">Point Ledger</a>.</p>
+            </div>
+
             <details class="ecc-detail">
               <summary class="ecc-detail__summary">▶ Why Shor breaks ECC too</summary>
               <div class="ecc-detail__body">

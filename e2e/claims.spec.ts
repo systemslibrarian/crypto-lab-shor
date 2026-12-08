@@ -889,3 +889,110 @@ test('presets run the number on the button they were clicked with', async ({ pag
   expect(banner.n).toBe(BigInt(n));
   expect(banner.factors[0] * banner.factors[1]).toBe(BigInt(n));
 });
+
+/* ------------------------------------------------------------------ *
+ * 8 December 2026 — ECDLP resource-estimate sub-block (ePrint 2026/106)
+ * ------------------------------------------------------------------ *
+ * Expected values come from the source, not from this page: Kim, Jang, Wang,
+ * Srivastava, Baksi, Song, Seo, Chattopadhyay, ePrint 2026/106, revision of
+ * 6 December 2026, Table 5 (p. 24), P-224 rows, assumptions p = 10^-3 and
+ * 10 μs reaction time; the abstract repeats the 1 μs headline pair
+ * (5.2 minutes / about 8.3 million; 8.3 hours / about 453,000 with QLDPC).
+ */
+import { readFileSync as readEcFile } from 'node:fs';
+import { createHash as ecHash } from 'node:crypto';
+import { dirname as ecDirname, join as ecJoin } from 'node:path';
+import { fileURLToPath as ecUrl } from 'node:url';
+
+const EC_DIR = ecDirname(ecUrl(import.meta.url));
+const EC_EPRINT = 'https://eprint.iacr.org/2026/106';
+const TABLE5_P224 = [
+  ['In-place (affine)', 'Surface code, 15-to-1 distillation', '8,298,265', '5.2 minutes', '3.6 days'],
+  ['In-place (affine)', 'Surface code, cultivation + 8T-to-CCZ', '5,581,250', '1.5 hours', '2.0 months'],
+  ['In-place (affine)', 'QLDPC code', '452,550', '8.3 hours', '11.6 months'],
+  ['Out-of-place (projective)', 'Surface code, 15-to-1 distillation', '23,712,137', '3.0 minutes', '2.1 days'],
+  ['Out-of-place (projective)', 'Surface code, cultivation + 8T-to-CCZ', '27,656,512', '1.1 hours', '1.5 months'],
+  ['Out-of-place (projective)', 'QLDPC code', '2,070,930', '5.8 hours', '8.0 months'],
+];
+const EC_STANDARDIZED = /(P-2\d\d|P-384|P-521|Ed25519|X25519|ML-KEM|ML-DSA|AES|elliptic)/i;
+const EC_NEGATED = /\bnot (?:a |an )?(?:mathematical |general )?(?:break|broken)\b/gi;
+function ecBreakWords(text: string): string[] {
+  const cleaned = text.replace(EC_NEGATED, 'NEGATED');
+  const hits: string[] = [];
+  for (const m of cleaned.matchAll(/\b(broken|break|breaks|breaking|insecure)\b/gi)) {
+    const window = cleaned.slice(Math.max(0, m.index! - 80), m.index! + 80);
+    if (EC_STANDARDIZED.test(window)) hits.push(window);
+  }
+  return hits;
+}
+const ecNorm = (s: string) => s.replace(/\s+/g, ' ').trim();
+const ecNote = async (page: Page) => ecNorm(await page.locator('#ecdlp-note').innerText());
+
+test.describe('ECDLP resource estimates (ePrint 2026/106)', () => {
+  test('(a) source ID and official link', async ({ page }) => {
+    const t = await ecNote(page);
+    expect(t).toContain('ePrint 2026/106');
+    expect(t).toContain('Kim, Jang, Wang, Srivastava, Baksi, Song, Seo and Chattopadhyay');
+    const hrefs = await page.locator('#ecdlp-note a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs[0]).toBe(EC_EPRINT);
+    for (const h of hrefs) expect(h).not.toMatch(/opencryptology|utm_/);
+  });
+
+  test('(b) date, revision and classification', async ({ page }) => {
+    const t = await ecNote(page);
+    expect(t).toContain('Research update — 8 December 2026');
+    expect(t).toContain('revision of 6 December 2026');
+    expect(t).toContain('preprint · modeled fault-tolerant resource estimate');
+  });
+
+  test('(c) Table 5 rows, separated from RSA, with the toy-scope caveat and cross-link', async ({ page }) => {
+    const rows = await page.locator('#ecdlp-estimates tbody tr').evaluateAll((trs) =>
+      trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => (td.textContent ?? '').trim())),
+    );
+    expect(rows).toEqual(TABLE5_P224);
+    const head = ecNorm(await page.locator('#ecdlp-estimates thead').innerText());
+    for (const s of ['scheme', 'Physical qubits', '1 μs code cycle', '1 ms code cycle']) expect(head).toContain(s);
+    // A separate block: not inside the RSA table, and the RSA table keeps its three rows.
+    await expect(page.locator('.resource-table #ecdlp-estimates, .resource-table [data-estimate] ~ tr td:has-text("P-224")')).toHaveCount(0);
+    await expect(page.locator('.resource-table tbody tr')).toHaveCount(3);
+    const block = ecNorm(await page.locator('#ecdlp-estimates').innerText());
+    for (const rsaFigure of ['897,864', '1,409', '20 million', '23,000', '3.14 days', 'one million']) expect(block).not.toContain(rsaFigure);
+    const t = await ecNote(page);
+    for (const s of ['10−3 physical error rate', '10 μs reaction time', 'not an executed attack', 'not comparable with the RSA-2048 rows', 'only on a toy RSA modulus', 'runs no elliptic-curve attack']) {
+      expect(t).toContain(s);
+    }
+    await expect(page.locator('#ecdlp-note a', { hasText: 'Point Ledger' })).toHaveAttribute('href', 'https://systemslibrarian.github.io/crypto-lab-point-ledger/');
+  });
+
+  test('(d) no break/insecure wording next to a standardized primitive, and no "Breaking" capability claim', async ({ page }) => {
+    const block = ecNorm(await page.locator('#ecdlp-estimates-h').innerText()) + ' ' + ecNorm(await page.locator('#ecdlp-estimates').innerText());
+    expect(ecBreakWords(block)).toEqual([]);
+    expect(block).not.toMatch(/\bbreak(s|ing)?\b|\bbroken\b/i);
+  });
+
+  test('(e) lab outputs are unchanged apart from the new sub-block', async ({ page }) => {
+    const baseline = JSON.parse(readEcFile(ecJoin(EC_DIR, 'claims-baseline.json'), 'utf8'));
+    await page.goto('.');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(800);
+    const visible = String(await page.evaluate(`['ecdlp-estimates-h','ecdlp-estimates'].forEach((id) => document.getElementById(id)?.remove()), document.body.innerText`));
+    const all = String(await page.evaluate(`document.body.textContent`));
+    expect(ecHash('sha256').update(ecNorm(visible)).digest('hex')).toBe(baseline.sha256);
+    expect(ecHash('sha256').update(ecNorm(all)).digest('hex')).toBe(baseline.textContentSha256);
+  });
+});
+
+test('(f) README carries the ECDLP citation, label and Table 5 rows', () => {
+  const readme = readEcFile(ecJoin(EC_DIR, '..', 'README.md'), 'utf8');
+  const start = readme.indexOf('### Elliptic-curve (ECDLP) estimates — P-224');
+  expect(start).toBeGreaterThan(-1);
+  const section = readme.slice(start);
+  expect(section).toContain(`ePrint 2026/106](${EC_EPRINT})`);
+  expect(section).toContain('preprint · modeled fault-tolerant resource estimate');
+  expect(section).toContain('revision of 6 December 2026');
+  expect(section).toContain('runs no elliptic-curve attack');
+  expect(section).toContain('(https://systemslibrarian.github.io/crypto-lab-point-ledger/)');
+  for (const row of TABLE5_P224) expect(section).toContain(`| ${row.join(' | ')} |`);
+  expect(section).not.toMatch(/\bbreak(s|ing)?\b|\bbroken\b/i);
+  expect(readme).not.toMatch(/opencryptology\.org|utm_/);
+});
