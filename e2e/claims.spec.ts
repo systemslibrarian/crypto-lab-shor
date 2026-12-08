@@ -996,3 +996,40 @@ test('(f) README carries the ECDLP citation, label and Table 5 rows', () => {
   expect(section).not.toMatch(/\bbreak(s|ing)?\b|\bbroken\b/i);
   expect(readme).not.toMatch(/opencryptology\.org|utm_/);
 });
+
+/* ------------------------------------------------------------------ *
+ * 8 December 2026 — whole-page conditional wording
+ * ------------------------------------------------------------------ *
+ * Shor's threat is conditional on a large fault-tolerant quantum computer.
+ * No visible or hidden text on the page — including the ECC disclosure and
+ * the text a full run produces — and nothing in the README may say a
+ * primitive is "broken" or that Shor "breaks" it.
+ */
+const BREAK_WORDING = /\bbreak(s|ing)?\b|\bbroken\b/i;
+
+test('the whole page avoids unconditional break wording and states the condition', async ({ page }) => {
+  await page.locator('.ecc-detail__summary').click();
+  await expect(page.locator('.ecc-detail')).toHaveAttribute('open', '');
+  const before = ecNorm(String(await page.evaluate(`document.body.textContent`)));
+  expect(before.match(BREAK_WORDING)).toBeNull();
+  await page.locator('#run-btn').click();
+  await expect(page.locator('#step-log')).not.toBeEmpty();
+  await page.waitForTimeout(1500);
+  const after = ecNorm(String(await page.evaluate(`document.body.textContent`)));
+  expect(after.match(BREAK_WORDING)).toBeNull();
+  for (const s of [
+    'Why Shor also threatens ECC',
+    '✗ RSA (any size) — vulnerable to Shor on a large fault-tolerant quantum computer',
+    '✗ ECC (any curve) — vulnerable to Shor on a large fault-tolerant quantum computer',
+    '✗ Diffie-Hellman — vulnerable to Shor on a large fault-tolerant quantum computer',
+    'A large enough fault-tolerant quantum computer would undermine',
+  ]) {
+    expect(before).toContain(s);
+  }
+});
+
+test('the README avoids unconditional break wording', () => {
+  const readme = readEcFile(ecJoin(EC_DIR, '..', 'README.md'), 'utf8');
+  const hits = readme.split('\n').filter((l) => BREAK_WORDING.test(l));
+  expect(hits).toEqual([]);
+});

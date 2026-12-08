@@ -1,8 +1,8 @@
 {
-  "capturedFrom": "main @ 6627e0b (pre-edit build); #ecdlp-estimates-h and #ecdlp-estimates removed",
+  "capturedFrom": "main @ 6627e0b (pre-edit build); #ecdlp-estimates-h and #ecdlp-estimates removed. Re-pinned 2026-12-08 after the conditional-wording change: the new text equals the old text with exactly six replacements (hero sentence, ECC summary and body, three survivor-list items), verified by applying them to the pre-edit dump.",
   "capturedAt": "2026-12-08",
-  "sha256": "568d7b11e9bf5b9fad97074a521ecaebe8019d41284eba266d1fac4935912969",
-  "length": 7342,
-  "textContentSha256": "4b73ecaf7ad0576954dc2138f95d04b00afc3c526342e472a55db1ae5b556bcc",
-  "textContentLength": 11025
+  "sha256": "a144aa066dded8e6923a62aee457d4035bde5f03de342ab4cee0e4b90e76291d",
+  "length": 7504,
+  "textContentSha256": "962a2888fecb8b47e58fc5e64cdc2e06bace230c380600636467d7dd852f6d73",
+  "textContentLength": 11278
 }

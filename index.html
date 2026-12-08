@@ -146,7 +146,7 @@
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">RSA, ECC, and Diffie-Hellman all rest on factoring and discrete logs being hard — the same problems Shor solves in polynomial time. A large enough quantum computer would break the encryption guarding nearly every website, bank, and message.</p>
+          <p class="cl-hero-why-text">RSA, ECC, and Diffie-Hellman all rest on factoring and discrete logs being hard — the same problems Shor solves in polynomial time. A large enough fault-tolerant quantum computer would undermine the encryption guarding nearly every website, bank, and message.</p>
         </aside>
       </header>
 
@@ -387,14 +387,14 @@
             </div>
 
             <details class="ecc-detail">
-              <summary class="ecc-detail__summary">▶ Why Shor breaks ECC too</summary>
+              <summary class="ecc-detail__summary">▶ Why Shor also threatens ECC</summary>
               <div class="ecc-detail__body">
                 <p>Shor's algorithm also solves the <strong>discrete logarithm problem</strong> — the mathematical foundation of ECC and Diffie-Hellman.</p>
                 <div class="ecc-comparison">
                   <div>ECC P-256 security (classical): 2<sup>128</sup> operations</div>
                   <div class="ecc-quantum">ECC P-256 security (quantum): no exponential margin left — the cost drops to a polynomial in the key length (~10<sup>9</sup> quantum gates), not an exponential in it</div>
                 </div>
-                <p>ECDH, ECDSA, and all ECC-based protocols are equally vulnerable. Smaller key sizes make ECC <em>faster</em> to break than RSA on a quantum computer.</p>
+                <p>ECDH, ECDSA, and all ECC-based protocols would be equally exposed to a large fault-tolerant quantum computer. Smaller key sizes mean such a machine would need <em>fewer</em> resources to attack ECC than RSA at comparable classical security.</p>
               </div>
             </details>
 
@@ -406,9 +406,9 @@
               <li class="survivor--safe">✓ ML-DSA — Lattice problems — no known <em>efficient</em> quantum attack</li>
               <li class="survivor--safe">✓ SLH-DSA — Hash-based — quantum-safe by design</li>
               <li class="survivor--safe">✓ BB84 QKD — Physics-based — immune to all computational attacks</li>
-              <li class="survivor--broken">✗ RSA (any size) — Broken by Shor</li>
-              <li class="survivor--broken">✗ ECC (any curve) — Broken by Shor</li>
-              <li class="survivor--broken">✗ Diffie-Hellman — Broken by Shor</li>
+              <li class="survivor--broken">✗ RSA (any size) — vulnerable to Shor on a large fault-tolerant quantum computer</li>
+              <li class="survivor--broken">✗ ECC (any curve) — vulnerable to Shor on a large fault-tolerant quantum computer</li>
+              <li class="survivor--broken">✗ Diffie-Hellman — vulnerable to Shor on a large fault-tolerant quantum computer</li>
             </ul>
             <p class="resource-note">&ldquo;No known efficient quantum attack&rdquo; is the precise claim for the lattice schemes — not
             &ldquo;no quantum speedup at all.&rdquo; Grover-accelerated lattice sieving does shave a sub-exponential factor off the best
