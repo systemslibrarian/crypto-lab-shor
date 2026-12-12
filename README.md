@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Shor's algorithm (Peter Shor, 1994) is a quantum algorithm that factors integers in polynomial time O((log N)³), so RSA, ECC, and all discrete-logarithm-based cryptosystems would be vulnerable to a sufficiently large fault-tolerant quantum computer. This demo models the complete teaching pipeline — classical pre-checks, modular exponentiation period finding, a windowed Quantum Fourier Transform probability shape, continued fraction extraction, and GCD-based factor recovery — entirely in the browser with no backends. The QFT sampler covers all `r` peak neighbourhoods but keeps only offsets within ±4 and treats those neighbourhoods as equally likely; it is an explicitly bounded classical approximation: the demo holds no quantum state at any point, full or partial. The security model it threatens is asymmetric public-key cryptography; it does not threaten symmetric ciphers or hash functions beyond Grover's quadratic speedup.
+Shor's algorithm (Peter Shor, 1994) is a quantum algorithm that factors integers in polynomial time O((log N)³) with conventional arithmetic circuits; its discrete-log algorithm also threatens ECC and classical Diffie-Hellman on a sufficiently large fault-tolerant quantum computer. This demo models the complete teaching pipeline — classical pre-checks, modular exponentiation period finding, a windowed Quantum Fourier Transform probability shape, continued fraction extraction, and GCD-based factor recovery — entirely in the browser with no backends. The QFT sampler covers all `r` peak neighbourhoods but keeps only offsets within ±4 and treats those neighbourhoods as equally likely; it is an explicitly bounded classical approximation: the demo holds no quantum state at any point, full or partial. Shor targets factoring and discrete logarithms. Generic symmetric-key search and hash preimage search have a different quantum analysis, including Grover's ideal query speedup; hash collisions are another distinct task.
 
 Beyond executing the steps, the demo is built to teach the two leaps that make Shor click: **why knowing the period `r` factors `N`** (an always-visible explainer walks `aʳ ≡ 1 → (a^(r/2)−1)(a^(r/2)+1) ≡ 0 → gcd(a^(r/2)±1, N)`, with the actual numbers from your run substituted in), and **why the QFT concentrates probability at multiples of `Q/r`** (animated *phasor wheels* draw the rotating phase of each comb entry so you can watch them constructively add at `k·Q/r` and cancel elsewhere — the real interference `|Σ eⁱᶲ|²`, not a pre-plotted curve). Every quantum step is labelled **(classically simulated)** so a browser demo can teach a quantum algorithm without ever implying real quantum speedup.
 
@@ -13,13 +13,13 @@ Beyond executing the steps, the demo is built to teach the two leaps that make S
 3. **Period table** — the bar chart of `f(x) = aˣ mod N` showing the repeating pattern of period `r`.
 4. **Windowed QFT probability shape + phasor wheels** — bounded windows around `k·Q/r`, plus clock-hand phasors you can retune to an on-peak or off-peak frequency to *see* the interference that creates the peaks.
 5. **Continued-fraction extraction** — captioned to explain that the noisy `m/Q` is turned back into the clean period `r`; the winning convergent row is linked by colour to the sampled QFT point.
-6. **RSA Impact panel** — classical-vs-quantum complexity on a true log₁₀ axis, quantum resource estimates for real key sizes, and what survives Shor.
+6. **RSA Impact panel** — illustrative classical security-work and quantum logical-gate scales on a log₁₀ axis, explicitly using different cost units; dated physical resource estimates for real key sizes; and the separate assumptions behind other schemes.
 
 ## When to Use It
 
 - **Understanding why RSA and ECC are vulnerable** — the demo walks through the period-finding insight that connects modular arithmetic to quantum phase estimation, making the threat concrete rather than abstract.
 - **Teaching the QFT-to-period pipeline** — students can see the QFT probability distribution peaks, the continued fraction convergents, and the a^r ≡ 1 (mod N) verification step by step.
-- **Comparing classical vs. quantum factoring complexity** — the built-in RSA Impact panel shows the exponential-to-polynomial gap between GNFS and Shor for real key sizes.
+- **Comparing classical vs. quantum factoring complexity** — GNFS has subexponential asymptotic cost and Shor has polynomial cost. The illustrative bars use different cost units and do not establish a physical speedup or runtime ratio.
 - **Motivating post-quantum migration** — the dated resource table compares conditional RSA-2048 circuit estimates without assigning a Q-Day year.
 - **Do NOT use this as a real factoring tool** — the browser simulation handles N < 10,000; real quantum advantage requires fault-tolerant quantum hardware that does not yet exist at the required scale.
 
@@ -35,7 +35,7 @@ Enter any composite integer N (4–9999), pick a preset, or type your own. Press
 - The QFT measurement is probabilistic: a run can land on a peak that does not reveal the true period, so several runs may be needed.
 - Continued-fraction convergents can return a divisor of the period rather than the period itself, which is why the a^r ≡ 1 (mod N) check is required before trusting a result.
 - The simulation never holds a quantum state at all: it finds the period by direct classical search and then samples the bounded closed-form QFT peak model described above, which is why it only reaches small N (the demo caps at N < 10,000) — it is not a quantum computer.
-- Misreading the threat scope: on a large fault-tolerant quantum computer, Shor would solve factoring and discrete log (RSA, ECC, classical DH), but it does not threaten symmetric ciphers or hashes beyond Grover's quadratic speedup.
+- Misreading the threat scope: on a large fault-tolerant quantum computer, Shor would solve factoring and discrete log (RSA, ECC, classical DH). Grover is a separate algorithm; its ideal key-search or preimage query count is not a practical attack runtime, and collision search requires its own analysis.
 
 ## Real-World Usage
 
@@ -84,6 +84,18 @@ reason. Uncaught page exceptions fail the run.
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Explanation sources reviewed 12 December 2026
+
+- [NIST SP 800-57 Part 1 Rev. 5, Table 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf) assigns RSA-2048 nominal 112-bit classical security strength. The chart rounds the corresponding work scale to 10³⁴; it is not an exact CPU-operation count.
+- [Gidney–Ekerå's 2019 preprint / 2021 publication](https://arxiv.org/abs/1905.09749) gives an abstract Toffoli count of `0.3 n³ + 0.0005 n³ log₂(n)`, approximately 2.6 × 10⁹ at n = 2048. The chart shows the 10⁹ scale. Those gates exclude distillation, routing and error-correction overhead, so dividing the classical and quantum bar values does not give a runtime speedup. The physical resource tables below remain separate.
+- [Shor's original factoring and discrete-log algorithms](https://arxiv.org/abs/quant-ph/9508027) explain the polynomial-time quantum threat. Protocol consequences and resource costs depend on the actual scheme and circuit, not on comparing key lengths alone.
+- [NIST's PQC FAQ](https://csrc.nist.gov/projects/post-quantum-cryptography/faqs) distinguishes Grover's query model from physical cost and parallelism. [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) and [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) define ML-KEM, ML-DSA and SLH-DSA under their respective assumptions.
+- [CIRG's 30 November 2026 assessment](https://cirg.org/statements/1/) says the reported structured-lattice quantum attack has asymptotic significance but costs more than earlier attacks at current standardized ML-KEM and ML-DSA parameters. This is not a blanket proof of security.
+- [Shor–Preskill's BB84 proof](https://arxiv.org/abs/quant-ph/0003004) concerns the specified physical and protocol model. QKD still requires classical authentication and appropriate implementation.
+- Secondary reading: the supplied CEO Economy explanations of [RSA](https://ceoeconomy.com/article/rsa-encryption-explained-how-it-works-quantum-ai-threat) and [AES and SHA-2](https://ceoeconomy.com/article/aes-sha-symmetric-encryption-hashing-explained-quantum-grover), both 10 December 2026. The primary sources above support the precise claims.
+
+The whole-page text snapshot in `e2e/claims-baseline.json` was deliberately recaptured after these explanation changes. The pre-edit render matched both previous pinned hashes; the gate still checks the full visible and hidden text with only the existing P-224 resource block excluded. The cryptographic engine, bar widths and dated resource-table values were not changed.
 
 ## Source-specific resource accounting
 

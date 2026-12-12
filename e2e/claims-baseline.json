@@ -1,8 +1,8 @@
 {
-  "capturedFrom": "main @ 6627e0b (pre-edit build); #ecdlp-estimates-h and #ecdlp-estimates removed. Re-pinned 2026-12-08 after the conditional-wording change: the new text equals the old text with exactly six replacements (hero sentence, ECC summary and body, three survivor-list items), verified by applying them to the pre-edit dump.",
-  "capturedAt": "2026-12-08",
-  "sha256": "a144aa066dded8e6923a62aee457d4035bde5f03de342ab4cee0e4b90e76291d",
-  "length": 7504,
-  "textContentSha256": "962a2888fecb8b47e58fc5e64cdc2e06bace230c380600636467d7dd852f6d73",
-  "textContentLength": 11278
+  "capturedFrom": "main @ 289bef67ae6c56bacbe73019551a2b2cac86848c with the authorized 2026-12-12 explanation and citation review. The pre-edit production render matched both previous pinned hashes. Only #ecdlp-estimates-h and #ecdlp-estimates are excluded, as before. The cryptographic engine, logarithmic bar widths and dated resource-table values are unchanged.",
+  "capturedAt": "2026-12-12",
+  "sha256": "d3e8dbda9a20672cfbcb52a1f9ad8df08b4573ffa3d20532a1fc8a9da2146eb5",
+  "length": 8556,
+  "textContentSha256": "91389879460656f555a09b3e2e2b57b7afeab64a5b5089cb0819ae3df7f8ae0c",
+  "textContentLength": 12519
 }

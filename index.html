@@ -146,7 +146,7 @@
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">RSA, ECC, and Diffie-Hellman all rest on factoring and discrete logs being hard — the same problems Shor solves in polynomial time. A large enough fault-tolerant quantum computer would undermine the encryption guarding nearly every website, bank, and message.</p>
+          <p class="cl-hero-why-text">RSA, ECC, and Diffie-Hellman rely on factoring or discrete logarithms being hard. A large enough fault-tolerant quantum computer would undermine their key establishment and signatures using Shor's algorithms. Symmetric encryption and hashing need a separate attack analysis.</p>
         </aside>
       </header>
 
@@ -155,38 +155,42 @@
         <h2 class="intro__title">What is Shor's Algorithm?</h2>
         <p class="intro__lede">
           Back in 1994, mathematician <strong>Peter Shor</strong> had a
-          brilliant insight: a quantum computer could factor large numbers
-          <em>exponentially</em> faster than any classical method. It's one of
-          the most dazzling results in computer science — and the spark that
-          launched the whole field of post-quantum cryptography.
+          major insight: a quantum computer could factor large numbers in
+          <em>polynomial time</em> in their bit length. The leading general
+          classical method, GNFS, has subexponential estimated cost, which
+          still grows faster than any polynomial. This difference helped motivate
+          post-quantum cryptography.
         </p>
         <div class="intro__grid">
           <div class="intro__card">
             <h2 class="intro__card-title">The problem it solves</h2>
             <p>
-              Split a big integer <code>N</code> back into its prime building
-              blocks. For a 2048-bit number, the best classical algorithm (GNFS)
-              would chew on it for billions of years — Shor's algorithm wraps it
-              up in <em>hours</em>. 🚀
+              Split an integer <code>N</code> into its prime factors.
+              Well-generated RSA-2048 moduli are infeasible to factor with known
+              classical methods at realistic resources. Shor changes the scaling;
+              a physical runtime still depends on a specified fault-tolerant
+              machine. See the dated estimates below.
             </p>
           </div>
           <div class="intro__card">
             <h2 class="intro__card-title">Why it's a big deal</h2>
             <p>
               <strong>RSA</strong>, <strong>ECC</strong>, and
-              <strong>Diffie-Hellman</strong> — the encryption guarding nearly
-              every website, bank, and message — all lean on factoring or
-              discrete logarithms being hard. Shor's algorithm solves both of
-              those, and that's exactly why it's so exciting to explore.
+              <strong>Diffie-Hellman</strong> supply public-key building blocks
+              for key establishment and digital signatures. Shor's factoring
+              and discrete-log algorithms threaten those roles on a sufficiently
+              capable quantum computer. Symmetric encryption protects the message
+              contents and needs its own security analysis.
             </p>
           </div>
           <div class="intro__card">
             <h2 class="intro__card-title">The clever trick</h2>
             <p>
-              Here's the magic: Shor reframes factoring as a
-              <strong>period-finding</strong> puzzle, then lets a quantum Fourier
-              transform spot that period in a single elegant shot. Fire up the
-              demo below and watch it unfold step by step!
+              Shor reframes factoring as a <strong>period-finding</strong>
+              problem. The quantum Fourier transform produces samples containing
+              information about the period. Classical processing uses them to
+              recover a candidate, and the algorithm may need another attempt.
+              This browser models the process classically.
             </p>
           </div>
         </div>
@@ -332,28 +336,29 @@
           <div class="panel__header">RSA IMPACT</div>
           <div class="rsa-impact">
 
-            <h3 class="rsa-impact__section-title">FACTORING COMPLEXITY AT RSA-2048</h3>
-            <div class="complexity-chart" role="img" aria-label="Operations to factor RSA-2048, drawn on a base-10 logarithmic axis: classical GNFS about 10^34 operations, quantum Shor about 10^9 operations. Each bar's length is proportional to the exponent, so the classical bar is 34 units of the axis and the quantum bar 9 units — a gap of 25 orders of magnitude.">
+            <h3 class="rsa-impact__section-title">ILLUSTRATIVE COST SCALES AT RSA-2048</h3>
+            <div class="complexity-chart" role="img" aria-label="Illustrative logarithmic scales for RSA-2048: a classical security-work scale around 10^34 and a quantum circuit scale around 10^9 logical Toffoli gates. The bars use different cost units; their exponent gap is not a measured speedup or runtime ratio.">
               <div class="complexity-row">
                 <span class="complexity-label">Classical (GNFS)</span>
-                <!-- Bar length ∝ log10(ops). Classical ≈ 10^34 → 34/34 of the axis. -->
-                <div class="complexity-bar complexity-bar--classical" style="width:100%">10<sup>34</sup> ops</div>
+                <!-- Illustrative security-work scale; not a count of physical CPU instructions. -->
+                <div class="complexity-bar complexity-bar--classical" style="width:100%">~10<sup>34</sup> work units</div>
                 <span class="complexity-formula">exp(O((log N)<sup>1/3</sup>(log log N)<sup>2/3</sup>))</span>
               </div>
               <div class="complexity-row">
                 <span class="complexity-label">Quantum (Shor)</span>
-                <!-- Bar length ∝ log10(ops). Quantum ≈ 10^9 → 9/34 ≈ 26.5% of the axis. -->
-                <div class="complexity-bar complexity-bar--quantum" style="width:26.5%">10<sup>9</sup> ops</div>
-                <span class="complexity-formula">O((log N)<sup>3</sup>)</span>
+                <!-- Illustrative logical-gate scale; excludes physical error-correction overhead. -->
+                <div class="complexity-bar complexity-bar--quantum" style="width:26.5%">~10<sup>9</sup></div>
+                <span class="complexity-formula">Logical Toffoli gates · O((log N)<sup>3</sup>)</span>
               </div>
-              <p class="complexity-note">Bars are on a <strong>log₁₀ axis</strong> (length ∝ number of digits in the op count).
-              The 25-unit gap between them is a factor of <strong>~10<sup>25</sup>×</strong> — twenty-five orders of
-              magnitude, not the 2–3× a linear bar would suggest.</p>
-              <p class="complexity-note">The classical bar is the conservative anchor: NIST (SP 800-57 Part 1 Rev. 5)
-              rates RSA-2048 at <strong>112-bit security</strong>, i.e. 2<sup>112</sup> ≈ 5 × 10<sup>33</sup> operations.
-              Evaluating the GNFS cost function itself — L<sub>N</sub>[1/3, 1.923] = exp(81) for a 2048-bit N —
-              gives ≈ 10<sup>35</sup> (≈ 2<sup>117</sup>). Both land in the 10<sup>34</sup>–10<sup>35</sup> band, so
-              10<sup>34</sup> is plotted; the real gap is 25 orders of magnitude or more.</p>
+              <p class="complexity-note">Bars use a <strong>log₁₀ scale</strong>: the displayed exponents are 34 and 9.
+              <strong>The cost units differ, so their gap is not a speedup or runtime ratio.</strong>
+              Classical work, logical gates and physical fault-tolerant execution are separate quantities.</p>
+              <p class="complexity-note"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf">NIST SP 800-57 Part 1 Rev. 5, Table 2</a>
+              assigns RSA-2048 a nominal <strong>112-bit classical security strength</strong>.
+              The scale 2<sup>112</sup> ≈ 5 × 10<sup>33</sup>, rounded here to 10<sup>34</sup>, is not an exact CPU-operation count.
+              For the quantum bar, <a href="https://arxiv.org/abs/1905.09749">Gidney–Ekerå's 2019/2021 circuit</a>
+              uses roughly 2.6 × 10<sup>9</sup> logical Toffoli gates at 2048 bits, shown at the 10<sup>9</sup> scale.
+              Its abstract gate count excludes distillation, routing and error-correction overhead. The dated estimates below model those physical costs.</p>
             </div>
 
             <h3 class="rsa-impact__section-title">Dated quantum resource estimates</h3>
@@ -391,29 +396,36 @@
               <div class="ecc-detail__body">
                 <p>Shor's algorithm also solves the <strong>discrete logarithm problem</strong> — the mathematical foundation of ECC and Diffie-Hellman.</p>
                 <div class="ecc-comparison">
-                  <div>ECC P-256 security (classical): 2<sup>128</sup> operations</div>
-                  <div class="ecc-quantum">ECC P-256 security (quantum): no exponential margin left — the cost drops to a polynomial in the key length (~10<sup>9</sup> quantum gates), not an exponential in it</div>
+                  <div>ECC P-256: nominal classical security strength of about 128 bits</div>
+                  <div class="ecc-quantum">Quantum discrete-log algorithms have polynomial asymptotic cost; a concrete gate count requires a specified curve, circuit and hardware model.</div>
                 </div>
-                <p>ECDH, ECDSA, and all ECC-based protocols would be equally exposed to a large fault-tolerant quantum computer. Smaller key sizes mean such a machine would need <em>fewer</em> resources to attack ECC than RSA at comparable classical security.</p>
+                <p>ECDH key agreement and ECDSA signatures share this discrete-log vulnerability, but their protocol consequences differ. Quantum resource costs depend on the curve, circuit and hardware assumptions; key length alone does not establish an ECC-to-RSA cost ratio. Larger classical keys do not remove Shor's polynomial-time attack. See <a href="https://arxiv.org/abs/quant-ph/9508027">Shor's factoring and discrete-log algorithms</a> and the source-specific estimates above.</p>
               </div>
             </details>
 
-            <h3 class="rsa-impact__section-title">QUANTUM-RESISTANT AFTER SHOR</h3>
+            <h3 class="rsa-impact__section-title">WHAT SHOR THREATENS — AND WHAT NEEDS OTHER ANALYSIS</h3>
             <ul class="survivor-list">
-              <li class="survivor--safe">✓ AES-256 — Grover reduces to 128-bit effective — still strong</li>
-              <li class="survivor--safe">✓ SHA-3 — Grover halves preimage resistance (SHA3-256 → ~2<sup>128</sup>) — still usable</li>
-              <li class="survivor--safe">✓ ML-KEM (Kyber) — Lattice problems — no known <em>efficient</em> quantum attack</li>
-              <li class="survivor--safe">✓ ML-DSA — Lattice problems — no known <em>efficient</em> quantum attack</li>
-              <li class="survivor--safe">✓ SLH-DSA — Hash-based — quantum-safe by design</li>
-              <li class="survivor--safe">✓ BB84 QKD — Physics-based — immune to all computational attacks</li>
+              <li class="survivor--safe">✓ AES-256 — ideal Grover key search takes about 2<sup>128</sup> oracle queries; this is not a practical runtime estimate</li>
+              <li class="survivor--safe">✓ SHA-3 — ideal generic preimage search for SHA3-256 takes about 2<sup>128</sup> queries; collisions are a different task</li>
+              <li class="survivor--safe">✓ ML-KEM (Kyber) — key establishment designed to resist quantum attacks under its assumptions</li>
+              <li class="survivor--safe">✓ ML-DSA — signatures designed to resist quantum attacks under their assumptions</li>
+              <li class="survivor--safe">✓ SLH-DSA — hash-based signatures whose security depends on the required hash properties and parameters</li>
+              <li class="survivor--safe">✓ BB84 QKD — security requires its physical model, an authenticated classical channel and appropriate implementation</li>
               <li class="survivor--broken">✗ RSA (any size) — vulnerable to Shor on a large fault-tolerant quantum computer</li>
               <li class="survivor--broken">✗ ECC (any curve) — vulnerable to Shor on a large fault-tolerant quantum computer</li>
               <li class="survivor--broken">✗ Diffie-Hellman — vulnerable to Shor on a large fault-tolerant quantum computer</li>
             </ul>
-            <p class="resource-note">&ldquo;No known efficient quantum attack&rdquo; is the precise claim for the lattice schemes — not
-            &ldquo;no quantum speedup at all.&rdquo; Grover-accelerated lattice sieving does shave a sub-exponential factor off the best
-            known attack, which is why NIST&rsquo;s ML-KEM/ML-DSA parameter sets already price a quantum sieve in. What no one has is a
-            <em>polynomial-time</em> quantum algorithm for the underlying lattice problems, the way Shor is one for factoring.</p>
+            <p class="resource-note"><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">NIST's PQC FAQ</a>
+            separates Grover's ideal query reduction from hardware cost and limited parallel speedup; it permits current AES-128, AES-192 and AES-256 use under its guidance.
+            <a href="https://cirg.org/statements/1/">CIRG's assessment of 30 November 2026</a> describes a reported quantum quasi-polynomial attack on certain structured-lattice problems.
+            At standardized ML-KEM and ML-DSA parameters, that attack costs more than previously known attacks; its asymptotic improvement is not a practical key-recovery result.
+            Security claims must name the task, parameters and assumptions.</p>
+            <p class="resource-note">Primary definitions: <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 (ML-KEM)</a>,
+            <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf">FIPS 204 (ML-DSA)</a>,
+            <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 (SLH-DSA)</a>, and
+            <a href="https://arxiv.org/abs/quant-ph/0003004">Shor–Preskill's BB84 security proof</a>.
+            Secondary reading supplied for this review: CEO Economy's <a href="https://ceoeconomy.com/article/rsa-encryption-explained-how-it-works-quantum-ai-threat">RSA explanation</a>
+            and <a href="https://ceoeconomy.com/article/aes-sha-symmetric-encryption-hashing-explained-quantum-grover">AES and SHA-2 explanation</a> (10 December 2026).</p>
 
             <div id="live-callout" class="live-callout">
               <p>Run the algorithm above to see a live demo.</p>
