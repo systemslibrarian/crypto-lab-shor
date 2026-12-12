@@ -337,7 +337,8 @@
           <div class="rsa-impact">
 
             <h3 class="rsa-impact__section-title">ILLUSTRATIVE COST SCALES AT RSA-2048</h3>
-            <div class="complexity-chart" role="img" aria-label="Illustrative logarithmic scales for RSA-2048: a classical security-work scale around 10^34 and a quantum circuit scale around 10^9 logical Toffoli gates. The bars use different cost units; their exponent gap is not a measured speedup or runtime ratio.">
+            <div class="complexity-chart">
+              <div role="img" aria-label="Illustrative logarithmic scales for RSA-2048: a classical security-work scale around 10^34 and a quantum circuit scale around 10^9 logical Toffoli gates. The bars use different cost units; their exponent gap is not a measured speedup or runtime ratio.">
               <div class="complexity-row">
                 <span class="complexity-label">Classical (GNFS)</span>
                 <!-- Illustrative security-work scale; not a count of physical CPU instructions. -->
@@ -349,6 +350,7 @@
                 <!-- Illustrative logical-gate scale; excludes physical error-correction overhead. -->
                 <div class="complexity-bar complexity-bar--quantum" style="width:26.5%">~10<sup>9</sup></div>
                 <span class="complexity-formula">Logical Toffoli gates · O((log N)<sup>3</sup>)</span>
+              </div>
               </div>
               <p class="complexity-note">Bars use a <strong>log₁₀ scale</strong>: the displayed exponents are 34 and 9.
               <strong>The cost units differ, so their gap is not a speedup or runtime ratio.</strong>
