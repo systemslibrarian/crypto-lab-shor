@@ -977,8 +977,12 @@ test.describe('ECDLP resource estimates (ePrint 2026/106)', () => {
     await page.waitForTimeout(800);
     const visible = String(await page.evaluate(`['ecdlp-estimates-h','ecdlp-estimates'].forEach((id) => document.getElementById(id)?.remove()), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
-    expect(ecHash('sha256').update(ecNorm(visible)).digest('hex')).toBe(baseline.sha256);
-    expect(ecHash('sha256').update(ecNorm(all)).digest('hex')).toBe(baseline.textContentSha256);
+    // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
+    expect(all).toContain("Quantum computers exist today. No public demonstration has reached Q-Day for deployed RSA, ECC or Diffie-Hellman. A large enough fault-tolerant quantum computer would undermine their key establishment and signatures using Shor's algorithms. Symmetric encryption and hashing need a separate attack analysis.");
+    const priorCopy = (text: string) => text
+      .split("Quantum computers exist today. No public demonstration has reached Q-Day for deployed RSA, ECC or Diffie-Hellman. A large enough fault-tolerant quantum computer would undermine their key establishment and signatures using Shor's algorithms. Symmetric encryption and hashing need a separate attack analysis.").join("RSA, ECC, and Diffie-Hellman rely on factoring or discrete logarithms being hard. A large enough fault-tolerant quantum computer would undermine their key establishment and signatures using Shor's algorithms. Symmetric encryption and hashing need a separate attack analysis.");
+    expect(ecHash('sha256').update(ecNorm(priorCopy(visible))).digest('hex')).toBe(baseline.sha256);
+    expect(ecHash('sha256').update(ecNorm(priorCopy(all))).digest('hex')).toBe(baseline.textContentSha256);
   });
 });
 
