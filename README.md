@@ -119,3 +119,14 @@ The [neutral-atom experiment](https://www.nature.com/articles/s41586-025-09848-5
 | Out-of-place (projective) | Surface code, 15-to-1 distillation | 23,712,137 | 3.0 minutes | 2.1 days |
 | Out-of-place (projective) | Surface code, cultivation + 8T-to-CCZ | 27,656,512 | 1.1 hours | 1.5 months |
 | Out-of-place (projective) | QLDPC code | 2,070,930 | 5.8 hours | 8.0 months |
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Post-quantum KEM context.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard for the lab’s separate post-quantum migration context.
+- **Post-quantum signature context.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The defining ML-DSA standard for the lab’s separate post-quantum migration context.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
