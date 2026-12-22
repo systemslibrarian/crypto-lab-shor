@@ -1,0 +1,310 @@
+{
+  "recordedAt": "2026-12-22T09:32:01.679Z",
+  "testFile": "src/challenge/measurement-readout.test.ts",
+  "sourceSha256": "85a9dc78f9567ac92e14f07bdd08c13626d66705c6da1805d03652399222eb49",
+  "baselineArtifactSha256": "2311f7e66098d629e6c0a0a494c6c36fc7290e7d73c55476159b63b66647cfe7",
+  "restoredArtifactSha256": "2311f7e66098d629e6c0a0a494c6c36fc7290e7d73c55476159b63b66647cfe7",
+  "mutations": [
+    {
+      "name": "a wrong nonzero period counts as found",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "9318a80a3c973e8758fea899bcf4947f8b862ab7ca4eb18666bfadf5700a9e63",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "a period on a measurement that reveals none is accepted",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "c79a8f263e453da1b16bd2aee3badc1e40c69768e61af431853a3720bed43418",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the last measurement is never checked",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "2d96a0846b99a88831cfb3f2b8c78af8abd86c7cf2d7cd831ec115468ba8717f",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the factor may be 1",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "51dfcdfae9fcc44cf0a890102e55a8670a0ed078f59587fb9bb8b477c4122c1e",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the factor may be negative",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "32ad4a379f9cc62ab9b62d463f57717f5ee7ede904c1c1737d0d12a5f6da9a53",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the factor may be N itself",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "3e9302f2bae263a7736570b34fa94989b8ed22699f47776272f027a44f1be77b",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the factor need not divide N",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "352d8d763debe15788a68f2ad9d8e3fa79023b5cc32e7a151219b520ab00e0d6",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the revealed periods are dropped from the win",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "207b14c009f08e12f92348f3fb76b546312ecaea16651b7b244d052c1c6423a8",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the zeros are dropped from the win",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "72104721121e9b851ac28c2d138e119bc3c117d13f299e28bb2044488c2961d6",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the factor is dropped from the win",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "e79c34da76312588da96935732c788526b5325ae937c6958873e6a8631745ea8",
+      "failedTest": "needs every revealed period, a 0 for every other measurement and a factor, each on its own"
+    },
+    {
+      "name": "the a^d test is skipped",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "763ab8e912a6a5410615e1a8bdfc9a3d26fad1461a19c941473d175a64093276",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "convergents with a denominator above N are used",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "6665284970bf1011cdefbc64a1aeac628d4cfc9f0a631c8a30ed31562417f9a2",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "the register is 2^L instead of 2^(2L)",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "92d02d1328f0dbae5f49febbe5b9271c4fd66623bacab9816111c66520aef446",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "a base may share a factor with N",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "9cf5f7a1ad08bac476011edbd8b1f0e7e490f40b8e613ddc7964c00300ba5a46",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "a base may have an odd period",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "1f0138f7ef63651c82e19416ad408e037b2c4adccfa1ce5165b55866713e61ab",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "a base may have a^(r/2) = -1",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "fc3c99fd4bbe073785c858cd43a861798db966004b40571a3b6f64fc6eaa2658",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "every game uses the first preset",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "8045b53f70e712682b4d9e4b17a007a736809046afddf3d8d49e172851e44a5c",
+      "failedTest": "draws N from the presets, a good base and new measurements for every game, with at least one that reveals r"
+    },
+    {
+      "name": "every game of one N uses the same base",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "55193224f111788fc9a6372ac82532b5b79dccb4faffaccd3ec2e915833d9fdf",
+      "failedTest": "draws N from the presets, a good base and new measurements for every game, with at least one that reveals r"
+    },
+    {
+      "name": "the last choice is never drawn",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "d4685e043e9b6dcc90d004860c5b4b7bc3e383549f86fc7fce5026b1c22cc847",
+      "failedTest": "draws N from the presets, a good base and new measurements for every game, with at least one that reveals r"
+    },
+    {
+      "name": "one measurement is copied twelve times",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "0661e4f1aa160052bf357aea8f75872ebb746211166de11595150fa18e8ab309",
+      "failedTest": "draws N from the presets, a good base and new measurements for every game, with at least one that reveals r"
+    },
+    {
+      "name": "the measurements come from the wrong period",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "5662388418599cff06a42d448a4f504ac97018d48a601784c9fd119daacd1bd7",
+      "failedTest": "draws N from the presets, a good base and new measurements for every game, with at least one that reveals r"
+    },
+    {
+      "name": "the measurements are plain random numbers",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "600eba343a16744370f81ce929fb082464f7225ba8fa0ad328622400f56e5af8",
+      "failedTest": "draws N from the presets, a good base and new measurements for every game, with at least one that reveals r"
+    },
+    {
+      "name": "no second draw when no measurement reveals r",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "9e7a2585aab0a5085b9bf7e9fc4f9674c0c5c9eecca7c33c2c9759c4659f9bbe",
+      "failedTest": "draws again when no measurement reveals r"
+    },
+    {
+      "name": "one preset of the page is missing",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "5bac368722aad7c771fe9da4b790e8592cddc1f6410bd7f39c94c0bba2173d02",
+      "failedTest": "pins the presets, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the limit on calls to info() is not applied",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "b322a9919b8d9aa47771a5d7968f29ba163b92c49fab8536895c5e71108a2771",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() shows the wrong base",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "272f94cc45dbf42892aad499f57deeb832cd0d0bc100cb6047c9cf2f526de309",
+      "failedTest": "pins the presets, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() also discloses r",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "feae796317abbdb34fe276eb59dee93cb04de92e7a36d5df8c50a068f835fe33",
+      "failedTest": "pins the presets, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() sorts the measurements",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "38394dcfc1e75142120f9b4537b6a33bf3dbda4465d403ebf88235c5fce8e1de",
+      "failedTest": "pins the presets, the limits and the values that info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "b8a09b7ed03afe075858d87263ced2b1545d605b0fcb5e538b65ab06bd965139",
+      "failedTest": "pins the presets, the limits and the values that info() discloses"
+    },
+    {
+      "name": "fewer measurements than the page says",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "93507e21b607dd49d457b0544aa79a32253d632803cba5556c280aa8fec5e562",
+      "failedTest": "pins the presets, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "6a92e6983679f7abac2dcb875f33a34fc23b580284389026fafd9ac1d72e283c",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "a pair need not start with a list",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "528c4f2383c291b02737425aef42ceefad348d0951b233b51940c37e17d327e3",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer with three parts is accepted",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "b0dee596f3753bef54a6496052754e81731639c2efe462f46b51bc3ff784c628",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "a short list is accepted",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "88a7439d986f0a3f60fe8367fae909957034634d36a0550f2a323c6dfba6b3ec",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "true counts as a whole number",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "efcb6e12d5e9585296921a053c7deb9feb780c00e5ba9fb6b843e3b29f819d37",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "a fraction counts as a whole number",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "e0299c93b1dd7b9a9df898470dbc0b32c549e8798fedc264f5d7a217634c6139",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "a negative period is accepted",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "20f7e7d5d735399048dc88f25df849fef825f3fb2ec2793581ecfadb6fbb5da6",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "a period above N is accepted",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "103a58da8ee9cebc605cf0dddbdabb154812176127ab9ee9604e0da053a84c70",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "the factor may be text",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "78fceef99b854ea9f71099f46be334d01244c8657950d7ad8eda304e65981144",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a number out of range, an argument to info() or too many calls"
+    },
+    {
+      "name": "the peak uses floor instead of round",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "780724d66364b7d4efad8ddf75a9c471e6166a4dbb32239c67d1ed46ce167065",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "the peak is not taken modulo r",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "c8e511e2e1b52084eee3a7de34c385891e5c4fc230c363bfddc1a99bf22a5fb6",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "theory counts every peak",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "089dfd4960a7d3785b51962f5fc04009a5acbcf7b987698fbd08bd5c156e43ad",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "the gcd step uses a^(r/2) instead of a^(r/2) + 1",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "00e7053d42b9166c7e6b558e0b624ac1869bd211a60732ae28981a00f6f335e5",
+      "failedTest": "reproduces the sympy values and the Qiskit Textbook example"
+    },
+    {
+      "name": "a false period is named before a missing one",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "7c50170f0614545f4599e7bf3b521e38299e4cc98f3c5e7d0c15788d9ca4afa3",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the text hides the shared factor",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "1d6011d138ddb11ee0d86a1ff9bc749776c05851a6a1a5b2d2546a515d000b85",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the won text gives the measured share as theory",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "b582df26d212fdd7548035be487ee6a5a1432c328e9c82c8805a1185ed5a5a87",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record forgets the returned periods",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "2446bf25533bc56125608e2f82f6004dee551b85eb3ecd52bf992d3996586fcb",
+      "failedTest": "records the game, the answer and every check after the game"
+    },
+    {
+      "name": "the record always says every revealed period was found",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "3ed73f7e91e620eb9e6e419c979ba12b622dfcc70e0a3a0b6afc9c8ea14eda07",
+      "failedTest": "records the game, the answer and every check after the game"
+    },
+    {
+      "name": "the record never shows a false period",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "07c33d49df829f04eafe12de37799f82aa4ac01999f3c43f670d5c0b289b4afa",
+      "failedTest": "records the game, the answer and every check after the game"
+    },
+    {
+      "name": "the record always says the factor was found",
+      "file": "src/challenge/measurement-readout.ts",
+      "artifactSha256": "d9808fec26750434979c5b2fa68d26df32e0932c512bffe2d7ead710ad765958",
+      "failedTest": "records the game, the answer and every check after the game"
+    }
+  ],
+  "allKilled": true
+}

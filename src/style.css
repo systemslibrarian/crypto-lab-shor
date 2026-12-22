@@ -811,3 +811,57 @@ a:focus-visible {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ─────── */
+/* The shared stylesheet draws the callout and the two badges with --accent, which this lab does not define. */
+.challenge-callout, #challenge { --accent: var(--quantum); }
+aside.challenge-callout {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--quantum);
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+}
+.challenge-callout a { font-weight: bold; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--quantum);
+  --student-accent-hover: var(--quantum);
+  --student-accent-ink: #000;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-panel-2);
+  --student-surface: var(--bg-panel);
+  --student-surface-2: var(--bg-panel-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text-bright);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--bg-panel-2);
+  --student-ok: var(--success);
+  --student-ok-bg: color-mix(in oklab, var(--success) 10%, var(--bg-panel));
+  --student-ok-ink: var(--text-bright);
+  --student-warning: var(--classical);
+  --student-warning-bg: color-mix(in oklab, var(--classical) 10%, var(--bg-panel));
+  --student-alarm: var(--failure);
+  --student-alarm-bg: color-mix(in oklab, var(--failure) 10%, var(--bg-panel));
+  --student-alarm-ink: var(--text-bright);
+  --student-mono: var(--font);
+  --student-display: var(--font);
+  width: calc(100% - 2rem);
+  max-width: calc(1600px - 2rem);
+  margin: 0 auto 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* The site header stays at the top of the screen. */
+  scroll-margin-top: 5rem;
+}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Some code fonts draw ->, <= and == as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+

@@ -8,6 +8,8 @@ Shor's algorithm (Peter Shor, 1994) is a quantum algorithm that factors integers
 
 Beyond executing the steps, the demo is built to teach the two leaps that make Shor click: **why knowing the period `r` factors `N`** (an always-visible explainer walks `aʳ ≡ 1 → (a^(r/2)−1)(a^(r/2)+1) ≡ 0 → gcd(a^(r/2)±1, N)`, with the actual numbers from your run substituted in), and **why the QFT concentrates probability at multiples of `Q/r`** (animated *phasor wheels* draw the rotating phase of each comb entry so you can watch them constructively add at `k·Q/r` and cancel elsewhere — the real interference `|Σ eⁱᶲ|²`, not a pre-plotted curve). Every quantum step is labelled **(classically simulated)** so a browser demo can teach a quantum algorithm without ever implying real quantum speedup.
 
+A **Challenge** at the end of the page lets students write the classical half of the algorithm in Python: read 12 simulated measurements with continued fractions, say which of them reveal the period `r`, and factor `N`. The page measures how often their program wins.
+
 ## Exhibits
 
 1. **Two "aha" explainers** (always visible) — *why the period factors N* and *why the QFT peaks at k·Q/r*; explainer 1 fills in the live `a, r, a^(r/2)`, and both gcds from your factorisation the moment factors are found.
@@ -16,6 +18,7 @@ Beyond executing the steps, the demo is built to teach the two leaps that make S
 4. **Windowed QFT probability shape + phasor wheels** — bounded windows around `k·Q/r`, plus clock-hand phasors you can retune to an on-peak or off-peak frequency to *see* the interference that creates the peaks.
 5. **Continued-fraction extraction** — captioned to explain that the noisy `m/Q` is turned back into the clean period `r`; the winning convergent row is linked by colour to the sampled QFT point.
 6. **RSA Impact panel** — illustrative classical security-work and quantum logical-gate scales on a log₁₀ axis, explicitly using different cost units; dated physical resource estimates for real key sizes; and the separate assumptions behind other schemes.
+7. **Challenge** — students write the continued-fraction step in Python and run it against fresh simulated measurements in the page (see below).
 
 ## When to Use It
 
@@ -30,6 +33,53 @@ Beyond executing the steps, the demo is built to teach the two leaps that make S
 **[systemslibrarian.github.io/crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/)**
 
 Enter any composite integer N (4–9999), pick a preset, or type your own. Press **Run Shor's Algorithm** to watch the four-stage pipeline execute with animated step logs, a period table bar chart, QFT probability distribution visualization, and continued fraction convergent table. The RSA Impact panel shows factoring complexity comparisons and quantum resource estimates for real-world key sizes.
+
+## Challenge: Read the Measurements in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-shor/#challenge) lets students
+write and run Python in the page. It has one exercise, at advanced level.
+
+Every game takes one of the preset numbers N (15, 21, 35, 77, 91, 143 or 221), a new base `a` and
+12 new measurements from the same simulated QFT sampler that the exhibits use. The base always leads
+to a factor: it shares no factor with N, its period `r` is even, and a^(r/2) ≢ −1 (mod N). At least
+one of the 12 measurements reveals `r`.
+
+| The program receives | It must return |
+| --- | --- |
+| `oracle.info()`: `N`, `a`, the register size `Q` = 2^(2L) and the 12 measurements | `return periods, p`: for each measurement the period it reveals, or 0, and one factor `p` of N |
+
+A measurement reveals `r` by the lab's own rule: the first convergent denominator d of m/Q, from 2 up
+to N, with a^d ≡ 1 (mod N). A game is won only when all of these are true:
+
+1. Every measurement that reveals `r` has `r` in the list.
+2. Every other measurement has 0.
+3. 1 < p < N and p divides N.
+
+N is so small that a loop finds `r`, and trial division finds the factors, without any measurement.
+So the factor alone cannot show that a program read the measurements, and the game judges the list:
+only a measurement tells which peak k·Q/r it belongs to. A measurement at or near the peak k reveals `r`
+exactly when gcd(k, r) = 1, so one measurement reveals `r` with probability φ(r)/r, about 38% on
+average over the games. The won-game text compares the measured count with φ(r)/r for that game.
+
+A program can win every game without continued fractions: it finds `r` with a loop, computes
+k = round(m·r/Q) for each measurement and tests gcd(k, r) = 1. It has to read the measurements, but it
+needs `r` first, which is only possible for a tiny N. The panel says this openly. Python's
+`Fraction(m, Q).limit_denominator(N)` gives the closest fraction instead of the first convergent that
+passes, and loses about 3 games in 1,000.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. The
+worked solution wins every game. The starter wins none. A program that finds `r` with a loop and writes
+it for every measurement wins only when all 12 reveal `r`: at most about 1 game in 4,000. An exception, a
+wrong return type or a timeout stops the run as an error and is never counted as a win. The result is
+about this lab's classical simulation, not about a quantum computer.
+
+The rules of the game are in `src/challenge/measurement-readout.ts`. They use the lab's own
+`continuedFractionConvergents`, `modPow`, `classicalOrderFind` and `sampleQFTMeasurement`. Python runs
+in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `shor-python-kit.zip`, which plays the same game on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with
+its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -53,7 +103,7 @@ git clone https://github.com/systemslibrarian/crypto-lab-shor
 cd crypto-lab-shor
 npm install
 npm run dev
-npm test           # arithmetic + Shor engine unit tests
+npm test           # Python kit, arithmetic, Shor engine and Challenge unit tests
 npm run test:e2e   # Playwright: functional claims + WCAG 2.1 AA gate
 ```
 
@@ -72,6 +122,27 @@ collapse off it; and the convergent the table crowns must be the first denominat
 really satisfies `a^r ≡ 1 (mod N)`. Every non-quantum path is asserted to reach its state
 *and* name its cause — even N, perfect powers, primes, out-of-range input, and each retry
 reason. Uncaught page exceptions fail the run.
+
+## Build & Verify
+
+```bash
+npm test                          # the Python kit tests, then the unit tests
+npm run build                     # reading-list check, type check and production build
+npm run test:e2e                  # browser and accessibility tests on that build
+npm run test:challenge-mutations  # proves that the Challenge tests notice each deliberate mistake
+```
+
+- **16 unit tests** for the arithmetic and the Shor engine (`node --test`), and **12 Vitest tests**
+  for the Challenge. They include the Qiskit Textbook example for N = 15 and a = 7.
+- **14 tests for the Python kit**, which has its own separate Python version of the game.
+- **42 browser tests**. The Challenge tests run real Python in the page, and the accessibility
+  gate checks the panel after a finished run and after an error.
+- **50 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
+  the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/measurement-readout.json` holds the games that the page and the kit must both judge
+in the same way. Its values were computed with sympy, not with this lab's code.
 
 ## Related Demos
 
