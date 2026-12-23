@@ -116,7 +116,7 @@ a:hover { text-decoration: underline; }
 .cl-hero-why-label{ color: var(--quantum); }
 .cl-hero-why-text{ color: var(--text); }
 
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 .5rem;}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
@@ -792,7 +792,7 @@ a:focus-visible {
 /* --strip-line is the cell boundary: --border-strong reaches 3:1 against the
    page background and against a cell, hovered or not. Each cell draws its own
    top and left line; the list draws the right and bottom edge. */
-.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip { --strip-line: var(--border-strong); margin: .25rem 0; }
 .exhibit-strip > ol {
   display: grid;
   grid-auto-flow: column;
