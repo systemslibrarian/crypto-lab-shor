@@ -451,14 +451,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components and comparisons named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original Shor algorithm paper.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997. <a href="https://doi.org/10.1137/S0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/S0097539795293172</a>. Gives randomized polynomial-time quantum algorithms for factoring integers and for discrete logarithms; its factoring algorithm is the one this lab simulates classically for small N.</li>
+      <li><strong>Continued fractions and the chance of finding the period.</strong> Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022. <a href="https://doi.org/10.3390/appliedmath2030023" target="_blank" rel="noopener noreferrer">doi:10.3390/appliedmath2030023</a>. Proves the continued-fraction results behind the classical part of Shor’s algorithm in full and estimates the probability that a convergent gives the period, the step that the convergents table shows and the Challenge asks you to write.</li>
+      <li><strong>RSA-2048 resource estimate, 2021.</strong> Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021. <a href="https://doi.org/10.22331/q-2021-04-15-433" target="_blank" rel="noopener noreferrer">doi:10.22331/q-2021-04-15-433</a>. Estimates the cost of factoring 2048-bit RSA integers, and of discrete logarithms in finite fields, under stated surface-code assumptions; it is the source of the RSA Impact panel’s Toffoli count and of its 20-million-qubit, 8-hour row.</li>
+      <li><strong>RSA-2048 resource estimate, 2025.</strong> Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. <a href="https://doi.org/10.48550/arxiv.2505.15917" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2505.15917</a>. Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint.</li>
+      <li><strong>Comparison of quantum factoring and discrete-log algorithms.</strong> Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025. <a href="https://doi.org/10.62056/ayzojb0kr" target="_blank" rel="noopener noreferrer">doi:10.62056/ayzojb0kr</a>. Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches.</li>
       <li><strong>Post-quantum KEM context.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The defining ML-KEM standard for the lab’s separate post-quantum migration context.</li>
       <li><strong>Post-quantum signature context.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. The defining ML-DSA standard for the lab’s separate post-quantum migration context.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-grover/">Grover</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">RSA Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">Harvest Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bb84/">BB84</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>Related demos:

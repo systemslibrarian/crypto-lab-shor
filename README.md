@@ -144,14 +144,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice each 
 `python/fixtures/measurement-readout.json` holds the games that the page and the kit must both judge
 in the same way. Its values were computed with sympy, not with this lab's code.
 
-## Related Demos
-
-- [crypto-lab-grover](https://systemslibrarian.github.io/crypto-lab-grover/) — the other landmark quantum attack, applying amplitude amplification to symmetric key search.
-- [crypto-lab-rsa-forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) — the RSA primitive Shor would threaten on a large fault-tolerant quantum computer, shown with its classical attacks.
-- [crypto-lab-harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) — harvest-now-decrypt-later and Q-Day timelines that follow directly from Shor.
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — the post-quantum families standardized to resist Shor.
-- [crypto-lab-bb84](https://systemslibrarian.github.io/crypto-lab-bb84/) — quantum key distribution, the quantum side of the post-quantum story.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -195,9 +187,28 @@ The [neutral-atom experiment](https://www.nature.com/articles/s41586-025-09848-5
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Shor algorithm paper.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997. [doi:10.1137/S0097539795293172](https://doi.org/10.1137/S0097539795293172). Gives randomized polynomial-time quantum algorithms for factoring integers and for discrete logarithms; its factoring algorithm is the one this lab simulates classically for small N.
+- **Continued fractions and the chance of finding the period.** Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022. [doi:10.3390/appliedmath2030023](https://doi.org/10.3390/appliedmath2030023). Proves the continued-fraction results behind the classical part of Shor’s algorithm in full and estimates the probability that a convergent gives the period, the step that the convergents table shows and the Challenge asks you to write.
+- **RSA-2048 resource estimate, 2021.** Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021. [doi:10.22331/q-2021-04-15-433](https://doi.org/10.22331/q-2021-04-15-433). Estimates the cost of factoring 2048-bit RSA integers, and of discrete logarithms in finite fields, under stated surface-code assumptions; it is the source of the RSA Impact panel’s Toffoli count and of its 20-million-qubit, 8-hour row.
+- **RSA-2048 resource estimate, 2025.** Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. [doi:10.48550/arxiv.2505.15917](https://doi.org/10.48550/arxiv.2505.15917). Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint.
+- **Comparison of quantum factoring and discrete-log algorithms.** Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025. [doi:10.62056/ayzojb0kr](https://doi.org/10.62056/ayzojb0kr). Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches.
 - **Post-quantum KEM context.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard for the lab’s separate post-quantum migration context.
 - **Post-quantum signature context.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The defining ML-DSA standard for the lab’s separate post-quantum migration context.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
+- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
+- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+- [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/)
+
+<!-- END GENERATED RELATED DEMOS -->

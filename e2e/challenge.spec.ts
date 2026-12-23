@@ -12,7 +12,7 @@ const LAB = {
   level: 'Advanced',
   kit: 'shor-python-kit.zip',
   reading: '#further-reading',
-  readingItems: 2,
+  readingItems: 7,
   define: 'def recover(oracle) -> tuple[list[int], int]:',
   /** Programs that break a rule of the game, and words the error must contain. */
   misuse: [

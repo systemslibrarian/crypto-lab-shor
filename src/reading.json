@@ -1,5 +1,45 @@
 [
   {
+    "label": "Original Shor algorithm paper",
+    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997.",
+    "doi": "10.1137/S0097539795293172",
+    "catalogId": "ARX-quant-ph-9508027v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives randomized polynomial-time quantum algorithms for factoring integers and for discrete logarithms; its factoring algorithm is the one this lab simulates classically for small N."
+  },
+  {
+    "label": "Continued fractions and the chance of finding the period",
+    "citation": "Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022.",
+    "doi": "10.3390/appliedmath2030023",
+    "catalogId": "ARX-2205.01925v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves the continued-fraction results behind the classical part of Shor’s algorithm in full and estimates the probability that a convergent gives the period, the step that the convergents table shows and the Challenge asks you to write."
+  },
+  {
+    "label": "RSA-2048 resource estimate, 2021",
+    "citation": "Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021.",
+    "doi": "10.22331/q-2021-04-15-433",
+    "catalogId": "ARX-1905.09749v3",
+    "checkedUtc": "2026-12-23",
+    "note": "Estimates the cost of factoring 2048-bit RSA integers, and of discrete logarithms in finite fields, under stated surface-code assumptions; it is the source of the RSA Impact panel’s Toffoli count and of its 20-million-qubit, 8-hour row."
+  },
+  {
+    "label": "RSA-2048 resource estimate, 2025",
+    "citation": "Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025.",
+    "doi": "10.48550/arxiv.2505.15917",
+    "catalogId": "ARX-2505.15917v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint."
+  },
+  {
+    "label": "Comparison of quantum factoring and discrete-log algorithms",
+    "citation": "Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025.",
+    "doi": "10.62056/ayzojb0kr",
+    "catalogId": "CL195",
+    "checkedUtc": "2026-12-23",
+    "note": "Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches."
+  },
+  {
     "label": "Post-quantum KEM context",
     "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
     "doi": "10.6028/NIST.FIPS.203",
