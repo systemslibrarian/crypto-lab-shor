@@ -976,11 +976,11 @@ test.describe('ECDLP resource estimates (ePrint 2026/106)', () => {
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(800);
     // Later additions are taken out, like the ECDLP block, so every word of the captured page is still
-    // pinned: the Further reading list (added in 5c9f5e2, after this baseline was captured) and the Related
-    // demos block after it (the build checks both against src/reading.json and src/related.json with
-    // npm run reading:check), and the Python Challenge, its callout and its panel (tested in
-    // e2e/challenge.spec.ts).
-    await page.evaluate(`document.querySelectorAll('#further-reading, .related-demos, .challenge-callout, #challenge').forEach((node) => node.remove())`);
+    // pinned: the Further reading list (added in 5c9f5e2) and the Related demos block after it (the build
+    // checks both against src/reading.json and src/related.json with npm run reading:check), the exhibit
+    // strip (a jump menu that repeats the exhibits' own names), and the Python Challenge, its callout and
+    // its panel (tested in e2e/challenge.spec.ts).
+    await page.evaluate(`document.querySelectorAll('#further-reading, .related-demos, .exhibit-strip, .challenge-callout, #challenge').forEach((node) => node.remove())`);
     const visible = String(await page.evaluate(`['ecdlp-estimates-h','ecdlp-estimates'].forEach((id) => document.getElementById(id)?.remove()), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
     // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.

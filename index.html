@@ -135,6 +135,8 @@
 </script>
     <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">🌙</button>
 
+    <!-- One content column: <main>, then Further reading, Related demos and the verse share its edges. -->
+    <div class="page-column">
     <main id="app" class="app-layout" tabindex="-1">
 
       <!-- ── Hero — fleet-standard header ──────────────────────────── -->
@@ -152,6 +154,17 @@
       <aside class="challenge-callout" aria-label="Student challenge">
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </aside>
+
+      <!-- ── Exhibit strip: a jump menu to every exhibit, the Challenge last ── -->
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-why"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why the algorithm works</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-steps"><span class="exhibit-strip-num" aria-hidden="true">02</span> Algorithm steps</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-visualization"><span class="exhibit-strip-num" aria-hidden="true">03</span> Period table / QFT visualization</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-rsa-impact"><span class="exhibit-strip-num" aria-hidden="true">04</span> RSA impact</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</a></li>
+        </ol>
+      </nav>
 
       <!-- ── Intro — what & why ────────────────────────────────────── -->
       <section class="intro" aria-label="About Shor's algorithm">
@@ -235,7 +248,7 @@
       </section>
 
       <!-- ── The two 'aha' explainers — always visible ─────────────── -->
-      <section class="aha-grid" aria-label="Why the algorithm works">
+      <section class="aha-grid" id="exhibit-why" aria-label="Why the algorithm works">
 
         <!-- Aha 1: why period-finding factors N -->
         <details class="aha" id="aha-period" open>
@@ -302,7 +315,7 @@
       </section>
 
       <!-- ── Panel A — Algorithm Steps ─────────────────────────────── -->
-      <section class="panel panel-a" aria-label="Algorithm step log">
+      <section class="panel panel-a" id="exhibit-steps" aria-label="Algorithm step log">
         <div class="panel__header">ALGORITHM STEPS</div>
         <!-- role="log": a live-updating, scrollable console. Without a role
              this is a generic div, and `aria-label` is PROHIBITED on generic —
@@ -327,7 +340,7 @@
       <div class="panels-bc">
 
         <!-- Panel B — Visualization -->
-        <section class="panel panel-b" aria-label="Period table and QFT visualization">
+        <section class="panel panel-b" id="exhibit-visualization" aria-label="Period table and QFT visualization">
           <div class="panel__header">PERIOD TABLE / QFT VISUALIZATION</div>
           <div id="viz-panel" class="viz-panel">
             <p class="viz-panel__placeholder">Visualization will appear here after running the algorithm.</p>
@@ -335,7 +348,7 @@
         </section>
 
         <!-- Panel C — RSA Impact -->
-        <section class="panel panel-c" aria-label="RSA impact calculator">
+        <section class="panel panel-c" id="exhibit-rsa-impact" aria-label="RSA impact calculator">
           <div class="panel__header">RSA IMPACT</div>
           <div class="rsa-impact">
 
@@ -444,9 +457,10 @@
         </section>
 
       </div><!-- /panels-bc -->
+
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
     </main>
 
-    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -481,14 +495,9 @@
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-grover/">grover</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">rsa-forge</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">harvest-vault</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">pq-families</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-bb84/">bb84</a></p>
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
+    </div><!-- /page-column -->
 
     <script type="module" src="/src/main.ts"></script>
   </body>

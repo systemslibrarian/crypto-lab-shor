@@ -2,6 +2,7 @@ import './style.css';
 import { runShor, type ShorStep } from './shor.ts';
 import { modPow } from './arithmetic.ts';
 import { mountShorChallenge } from './student-challenge.ts';
+import { mountExhibitStrip } from './exhibit-strip.ts';
 
 // ── Theme toggle ─────────────────────────────────────────────────────────
 const themeBtn = document.getElementById('theme-toggle') as HTMLButtonElement;
@@ -636,6 +637,9 @@ nInput.addEventListener('input', () => {
 });
 nInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleRun(); });
 runBtn.addEventListener('click', handleRun);
+
+// ── Exhibit strip: mark the exhibit being read ───────────────────────────
+mountExhibitStrip();
 
 // ── Student Challenge ────────────────────────────────────────────────────
 const challenge = document.getElementById('challenge');
