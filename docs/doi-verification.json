@@ -90,20 +90,6 @@
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2505.15917",
       "note": "OpenAlex lists this work as a preprint with the arXiv location only, so the arXiv DOI is cited."
-    },
-    {
-      "catalogId": "CL195",
-      "doi": "10.62056/ayzojb0kr",
-      "title": "A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography",
-      "authors": [
-        "Martin Ekerå",
-        "Joel Gärtner"
-      ],
-      "year": "2025",
-      "venue": "IACR Communications in Cryptology 2(1)",
-      "citation": "Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025.",
-      "checkedUtc": "2026-12-23",
-      "metadataSource": "https://api.openalex.org/works/doi:10.62056/ayzojb0kr"
     }
   ]
 }

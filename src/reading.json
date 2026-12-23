@@ -32,14 +32,6 @@
     "note": "Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint."
   },
   {
-    "label": "Comparison of quantum factoring and discrete-log algorithms",
-    "citation": "Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025.",
-    "doi": "10.62056/ayzojb0kr",
-    "catalogId": "CL195",
-    "checkedUtc": "2026-12-23",
-    "note": "Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches."
-  },
-  {
     "label": "Post-quantum KEM context",
     "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
     "doi": "10.6028/NIST.FIPS.203",
