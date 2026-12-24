@@ -134,7 +134,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice each 
 
 - **16 unit tests** for the arithmetic and the Shor engine (`node --test`), and **12 Vitest tests**
   for the Challenge. They include the Qiskit Textbook example for N = 15 and a = 7.
-- **14 tests for the Python kit**, which has its own separate Python version of the game.
+- **21 tests for the Python kit**, which has its own separate Python version of the game.
 - **42 browser tests**. The Challenge tests run real Python in the page, and the accessibility
   gate checks the panel after a finished run and after an error.
 - **50 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
